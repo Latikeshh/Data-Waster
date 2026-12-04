@@ -134,6 +134,24 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Section 4: Separate Security & Keystore Utilities Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="6dp"
+                android:letterSpacing="0.08"
+                android:text="SECURITY &amp; KEYSTORE UTILITIES"
+                android:textColor="@color/primary_m3"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <!-- Separate Standalone Keystore Inspector Card -->
+            <include
+                android:id="@+id/cardKeystoreInspector"
+                layout="@layout/item_feature_row" />
+
         </LinearLayout>
     </ScrollView>
 

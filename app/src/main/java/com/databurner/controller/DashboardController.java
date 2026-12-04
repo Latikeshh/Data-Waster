@@ -195,6 +195,24 @@ public class DashboardController {
             }
         }
 
+        // Keystore Inspector Setting Card (below Data Quota)
+        View cardKeystore = activity.findViewById(R.id.cardKeystoreInspector);
+        if (cardKeystore != null) {
+            MaterialButton inspectBtn = setupSingleFeatureRow(activity, cardKeystore, R.drawable.ic_chip, R.color.secondary_m3,
+                    "Keystore Inspector", "Inspect any .jks, .p12, or custom extension keystore file", null, true);
+            if (inspectBtn != null) {
+                inspectBtn.setText("OPEN");
+                inspectBtn.setOnClickListener(v -> {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    activity.startActivity(new Intent(activity, com.databurner.ui.activities.KeystoreInspectorActivity.class));
+                });
+            }
+            cardKeystore.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                activity.startActivity(new Intent(activity, com.databurner.ui.activities.KeystoreInspectorActivity.class));
+            });
+        }
+
         // 5. Thermal Setting Card
         View cardThermal = activity.findViewById(R.id.cardThermalSetting);
         if (cardThermal != null) {

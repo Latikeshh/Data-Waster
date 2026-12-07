@@ -28,6 +28,7 @@ import com.databurner.R;
 import com.databurner.controller.DashboardController;
 import com.databurner.service.BurnService;
 import com.databurner.service.ServerManager;
+import com.databurner.ui.components.BurnButton;
 import com.databurner.ui.components.RealtimeSpeedChartView;
 import com.databurner.ui.components.SpeedometerGaugeView;
 import com.databurner.ui.dialogs.HudDiagnosticsDialog;
@@ -56,7 +57,8 @@ public class MainActivity extends AppCompatActivity {
 	private SpeedometerGaugeView speedGaugeView;
 	private RealtimeSpeedChartView speedChartView;
 	private LinearProgressIndicator speedBar;
-	private MaterialButton startBtn, stopBtn, quotaBtn;
+	private BurnButton startBtn, stopBtn;
+	private MaterialButton quotaBtn;
 	private MaterialCardView heroCard;
 	private MaterialSwitch guardSwitch;
 	private final ServerManager serverManager = ServerManager.getInstance();

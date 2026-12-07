@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="BurnButton">
+        <!-- Button Variant Style: 0=Primary (Cyan/Blue), 1=Secondary (Emerald), 2=Outlined, 3=Danger (Red) -->
+        <attr name="burnButtonStyle" format="enum">
+            <enum name="primary" value="0" />
+            <enum name="secondary" value="1" />
+            <enum name="outlined" value="2" />
+            <enum name="danger" value="3" />
+        </attr>
+        <attr name="burnCornerRadius" format="dimension" />
+        <attr name="burnButtonColor" format="color" />
+        <attr name="burnTextColor" format="color" />
+        <attr name="burnStrokeColor" format="color" />
+        <attr name="burnStrokeWidth" format="dimension" />
+        <attr name="burnIcon" format="reference" />
+        <attr name="burnIconTint" format="color" />
+        <attr name="burnIconSize" format="dimension" />
+        <attr name="burnEnableGlow" format="boolean" />
+        <attr name="burnEnablePressEffect" format="boolean" />
+    </declare-styleable>
+
+    <!-- Liquid Glass Custom View & Button Attributes -->
+    <declare-styleable name="LiquidGlassView">
+        <attr name="liquidDisplacementScale" format="float" />
+        <attr name="liquidBlurAmount" format="float" />
+        <attr name="liquidSaturation" format="float" />
+        <attr name="liquidAberrationIntensity" format="float" />
+        <attr name="liquidElasticity" format="float" />
+        <attr name="liquidCornerRadius" format="dimension" />
+        <attr name="liquidCornerRadiusTopLeft" format="dimension" />
+        <attr name="liquidCornerRadiusTopRight" format="dimension" />
+        <attr name="liquidCornerRadiusBottomRight" format="dimension" />
+        <attr name="liquidCornerRadiusBottomLeft" format="dimension" />
+        <attr name="liquidGlassMaterial" format="enum">
+            <enum name="regular" value="0" />
+            <enum name="clear" value="1" />
+        </attr>
+        <attr name="liquidBevelWidth" format="dimension" />
+        <attr name="liquidRefractionHeight" format="dimension" />
+        <attr name="liquidDispersionStrength" format="float" />
+        <attr name="liquidEdgeSoftness" format="dimension" />
+        <attr name="liquidSensorHighlight" format="boolean" />
+        <attr name="liquidAdaptiveTint" format="boolean" />
+        <attr name="liquidGlassTint" format="color" />
+        <attr name="liquidGlassTintStrength" format="float" />
+    </declare-styleable>
+
+    <declare-styleable name="LiquidButton">
+        <attr name="android:text" />
+        <attr name="android:textSize" />
+        <attr name="android:textColor" />
+    </declare-styleable>
+</resources>

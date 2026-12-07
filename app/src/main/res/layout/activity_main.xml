@@ -243,44 +243,36 @@
         app:constraint_referenced_ids="startBtn,stopBtn" />
 
     <!-- Dynamic Bottom Hero Action Buttons -->
-    <com.google.android.material.button.MaterialButton
+    <com.databurner.ui.components.BurnButton
         android:id="@+id/startBtn"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginHorizontal="24dp"
         android:layout_marginBottom="24dp"
-        android:backgroundTint="@color/primary_m3"
-        android:elevation="4dp"
-        android:letterSpacing="0.1"
         android:text="START BURNING"
-        android:textColor="@color/bg_dark"
         android:textSize="15sp"
-        android:textStyle="bold"
         android:visibility="visible"
-        app:cornerRadius="20dp"
-        app:icon="@android:drawable/ic_media_play"
-        app:iconSize="20dp"
-        app:iconTint="@color/bg_dark"
+        app:burnButtonStyle="primary"
+        app:burnIcon="@android:drawable/ic_media_play"
+        app:burnIconSize="20dp"
+        app:burnEnableGlow="true"
+        app:burnEnablePressEffect="true"
         app:layout_constraintBottom_toBottomOf="parent" />
 
-    <com.google.android.material.button.MaterialButton
+    <com.databurner.ui.components.BurnButton
         android:id="@+id/stopBtn"
-        style="?attr/materialButtonOutlinedStyle"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginHorizontal="24dp"
         android:layout_marginBottom="24dp"
         android:text="STOP BURNING"
-        android:textColor="@color/error_m3"
         android:textSize="15sp"
-        android:textStyle="bold"
         android:visibility="gone"
-        app:cornerRadius="20dp"
-        app:icon="@android:drawable/ic_media_pause"
-        app:iconSize="20dp"
-        app:iconTint="@color/error_m3"
-        app:strokeColor="@color/error_m3"
-        app:strokeWidth="1.5dp"
+        app:burnButtonStyle="danger"
+        app:burnIcon="@android:drawable/ic_media_pause"
+        app:burnIconSize="20dp"
+        app:burnEnableGlow="false"
+        app:burnEnablePressEffect="true"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

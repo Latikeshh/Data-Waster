@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    tools:context=".ui.activities.TrialActivity">
+
+    <!-- Header Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/trialToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_dark"
+        app:title="Custom Buttons Showcase"
+        app:titleTextColor="@color/primary_m3"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/trialToolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Section 1 Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:letterSpacing="0.08"
+                android:text="1. INBUILT THEME BUTTONS (BurnButton)"
+                android:textColor="@color/primary_m3"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Primary Cyan BurnButton -->
+            <com.databurner.ui.components.BurnButton
+                android:id="@+id/btnBurnPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:text="PRIMARY CYAN BUTTON"
+                android:textSize="14sp"
+                app:burnButtonStyle="primary"
+                app:burnIcon="@android:drawable/ic_media_play"
+                app:burnIconSize="20dp"
+                app:burnEnableGlow="true"
+                app:burnEnablePressEffect="true" />
+
+            <!-- Secondary Emerald BurnButton -->
+            <com.databurner.ui.components.BurnButton
+                android:id="@+id/btnBurnSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:text="SECONDARY EMERALD BUTTON"
+                android:textSize="14sp"
+                app:burnButtonStyle="secondary"
+                app:burnIcon="@drawable/ic_zap"
+                app:burnIconSize="20dp"
+                app:burnEnableGlow="true"
+                app:burnEnablePressEffect="true" />
+
+            <!-- Outlined BurnButton -->
+            <com.databurner.ui.components.BurnButton
+                android:id="@+id/btnBurnOutlined"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:text="OUTLINED BUTTON"
+                android:textSize="14sp"
+                app:burnButtonStyle="outlined"
+                app:burnIcon="@drawable/ic_settings"
+                app:burnIconSize="20dp"
+                app:burnEnableGlow="false"
+                app:burnEnablePressEffect="true" />
+
+            <!-- Danger Red BurnButton -->
+            <com.databurner.ui.components.BurnButton
+                android:id="@+id/btnBurnDanger"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="24dp"
+                android:text="DANGER STOP BUTTON"
+                android:textSize="14sp"
+                app:burnButtonStyle="danger"
+                app:burnIcon="@android:drawable/ic_media_pause"
+                app:burnIconSize="20dp"
+                app:burnEnableGlow="false"
+                app:burnEnablePressEffect="true" />
+
+            <!-- Section 2 Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:letterSpacing="0.08"
+                android:text="2. LIQUID GLASS BUTTONS (LiquidButton)"
+                android:textColor="@color/primary_m3"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Liquid Glass Button 1 -->
+            <com.databurner.ui.components.LiquidButton
+                android:id="@+id/btnLiquidOne"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Liquid Glass Action 1"
+                app:liquidGlassTint="#26ffffff" />
+
+            <!-- Liquid Glass Button 2 -->
+            <com.databurner.ui.components.LiquidButton
+                android:id="@+id/btnLiquidTwo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="Cyan Tint Liquid Button"
+                app:liquidGlassTint="#4000F2FE" />
+
+            <!-- Launch Main App Button -->
+            <com.databurner.ui.components.BurnButton
+                android:id="@+id/btnLaunchMain"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="8dp"
+                android:text="OPEN MAIN DASHBOARD"
+                android:textSize="15sp"
+                app:burnButtonStyle="primary"
+                app:burnIcon="@drawable/ic_chevron_right"
+                app:burnIconSize="22dp"
+                app:burnEnableGlow="true"
+                app:burnEnablePressEffect="true" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -37,7 +37,7 @@ import java.util.Locale;
 public class HudDiagnosticsDialog {
 
     public static void showThreadDiagnostics(Activity activity, SharedPreferences prefs) {
-        int maxThreads = prefs.getInt("thread_count", 20);
+        int maxThreads = prefs.getInt("thread_count", 4);
         List<ThreadInfo> threadList = new ArrayList<>();
         populateThreadList(prefs, maxThreads, threadList);
 

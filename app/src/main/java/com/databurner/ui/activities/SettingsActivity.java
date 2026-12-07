@@ -48,9 +48,9 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void updateSettingsUi() {
         if (cardHolder == null) return;
-        int threads = prefs.getInt("thread_count", 20);
+        int threads = prefs.getInt("thread_count", 4);
         if (cardHolder.threadBtn != null) {
-            cardHolder.threadBtn.setText(threads + " THREADS");
+            cardHolder.threadBtn.setText(threads + (threads > 1 ? " THREADS" : " THREAD"));
         }
         long quotaMB = prefs.getLong("quota_mb", 0L);
         if (cardHolder.quotaBtn != null) {
@@ -61,7 +61,7 @@ public class SettingsActivity extends AppCompatActivity {
         if (cardThread != null) {
             TextView subtitle = cardThread.findViewById(R.id.featureSubtitle);
             if (subtitle != null) {
-                subtitle.setText(threads + " High-Speed Parallel Worker Streams");
+                subtitle.setText(threads + " High-Speed Parallel Worker Stream" + (threads > 1 ? "s" : ""));
             }
         }
 

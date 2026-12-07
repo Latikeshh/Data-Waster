@@ -313,14 +313,15 @@ public class DashboardController {
 
     public static void showQuotaSelectionDialog(Context context, SharedPreferences prefs, Runnable onUpdateUi, Runnable onCustomQuotaInput) {
         long currentQuota = prefs.getLong("quota_mb", 0L);
-        int selectedIndex = 0;
+        int selectedIndex = -1;
         for (int i = 0; i < QUOTA_VALUES.length; i++) {
             if (currentQuota == QUOTA_VALUES[i]) {
                 selectedIndex = i;
                 break;
-            } else if (currentQuota > 0L) {
-                selectedIndex = 6;
             }
+        }
+        if (selectedIndex == -1) {
+            selectedIndex = (currentQuota > 0L) ? 6 : 0;
         }
 
         showSingleChoiceDialog(context, "Target Data Quota", QUOTA_OPTIONS, selectedIndex, which -> {
@@ -338,7 +339,6 @@ public class DashboardController {
                                                 OnCustomInputSubmittedListener onSubmitted, Runnable onNeutralClicked) {
         View dialogView = activity.getLayoutInflater().inflate(layoutRes, null);
         TextInputEditText input = dialogView.findViewById(inputId);
-        RadioButton radioGb = dialogView.findViewById(R.id.radioGb);
 
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
                 .setTitle(title)
@@ -346,7 +346,7 @@ public class DashboardController {
                 .setPositiveButton(positiveBtnText, (dialog, which) -> {
                     String valStr = input != null && input.getText() != null ? input.getText().toString().trim() : "";
                     if (onSubmitted != null) {
-                        onSubmitted.onSubmitted(valStr, radioGb != null && radioGb.isChecked());
+                        onSubmitted.onSubmitted(valStr, false);
                     }
                 })
                 .setNegativeButton("CANCEL", null);
@@ -359,8 +359,27 @@ public class DashboardController {
     }
 
     public static void showCustomQuotaInputDialog(Activity activity, SharedPreferences prefs, Runnable onUpdateUi) {
-        showCustomInputDialog(activity, "Set Custom Target", R.layout.dialog_custom_quota, R.id.quotaInput,
-                "SET QUOTA", "TURN OFF", (valStr, isGbChecked) -> {
+        View dialogView = activity.getLayoutInflater().inflate(R.layout.dialog_custom_quota, null);
+        TextInputEditText input = dialogView.findViewById(R.id.quotaInput);
+        RadioButton radioMb = dialogView.findViewById(R.id.radioMb);
+        RadioButton radioGb = dialogView.findViewById(R.id.radioGb);
+
+        long currentQuota = prefs.getLong("quota_mb", 0L);
+        if (currentQuota > 0L && input != null) {
+            if (currentQuota >= 1024L && currentQuota % 1024L == 0) {
+                input.setText(String.valueOf(currentQuota / 1024L));
+                if (radioGb != null) radioGb.setChecked(true);
+            } else {
+                input.setText(String.valueOf(currentQuota));
+                if (radioMb != null) radioMb.setChecked(true);
+            }
+        }
+
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle("Set Custom Target")
+                .setView(dialogView)
+                .setPositiveButton("SET QUOTA", (dialog, which) -> {
+                    String valStr = input != null && input.getText() != null ? input.getText().toString().trim() : "";
                     if (!valStr.isEmpty()) {
                         try {
                             double val = Double.parseDouble(valStr);
@@ -368,17 +387,21 @@ public class DashboardController {
                                 Toast.makeText(activity, "Please enter a positive limit", Toast.LENGTH_SHORT).show();
                                 return;
                             }
-                            long quotaMB = isGbChecked ? Math.round(val * 1024.0) : Math.round(val);
+                            boolean isGb = radioGb != null && radioGb.isChecked();
+                            long quotaMB = isGb ? Math.round(val * 1024.0) : Math.round(val);
                             prefs.edit().putLong("quota_mb", quotaMB).apply();
                             if (onUpdateUi != null) onUpdateUi.run();
                         } catch (Exception e) {
                             Toast.makeText(activity, "Invalid number entered", Toast.LENGTH_SHORT).show();
                         }
                     }
-                }, () -> {
+                })
+                .setNeutralButton("TURN OFF", (dialog, which) -> {
                     prefs.edit().putLong("quota_mb", 0L).apply();
                     if (onUpdateUi != null) onUpdateUi.run();
-                });
+                })
+                .setNegativeButton("CANCEL", null)
+                .show();
     }
 
     public static void showCustomMirrorManagerDialog(Activity activity, ServerManager serverManager, Runnable onUpdated) {
@@ -403,12 +426,12 @@ public class DashboardController {
         int[] threadValues = new int[]{1, 2, 4, 6, 8, 10};
         int currentThreads = prefs.getInt("thread_count", 4);
         int selectedIndex = 2;
-        if (currentThreads == 1) selectedIndex = 0;
-        else if (currentThreads == 2) selectedIndex = 1;
-        else if (currentThreads == 4) selectedIndex = 2;
-        else if (currentThreads == 6) selectedIndex = 3;
-        else if (currentThreads == 8) selectedIndex = 4;
-        else if (currentThreads == 10) selectedIndex = 5;
+        for (int i = 0; i < threadValues.length; i++) {
+            if (currentThreads == threadValues[i]) {
+                selectedIndex = i;
+                break;
+            }
+        }
 
         showSingleChoiceDialog(activity, "Parallel Concurrency Threads", threadOptions, selectedIndex, which -> {
             if (which >= 0 && which < threadValues.length) {

@@ -173,7 +173,7 @@ public class HeroCardController {
         if (backIpText != null) {
             backIpText.setText(cachedIpAddress);
         }
-        int maxThreads = prefs.getInt("thread_count", 20);
+        int maxThreads = prefs.getInt("thread_count", 4);
         int currentActiveThreads = running ? activeThreads : 0;
         if (backThreadsText != null) {
             backThreadsText.setText(running ? activeThreads + " Active" : "0 Active");

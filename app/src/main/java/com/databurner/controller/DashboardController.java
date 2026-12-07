@@ -41,6 +41,35 @@ public class DashboardController {
             "OFF (Unlimited)", "500 MB", "1 GB", "2 GB", "5 GB", "10 GB", "Custom Amount..."
     };
 
+    public static void setupToolbarMenu(Activity activity, com.google.android.material.appbar.MaterialToolbar topAppBar) {
+        if (activity == null || topAppBar == null) return;
+        topAppBar.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+            topAppBar.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            if (id == R.id.action_settings) {
+                activity.startActivity(new Intent(activity, com.databurner.ui.activities.SettingsActivity.class));
+                return true;
+            } else if (id == R.id.action_more_info) {
+                Intent intent = new Intent(activity, com.databurner.ui.activities.AboutActivity.class);
+                intent.putExtra(com.databurner.ui.activities.AboutActivity.EXTRA_PAGE_TYPE, com.databurner.ui.activities.AboutActivity.PAGE_MORE_INFO);
+                activity.startActivity(intent);
+                return true;
+            } else if (id == R.id.action_debug_logs) {
+                activity.startActivity(new Intent(activity, com.databurner.ui.activities.DebugLogActivity.class));
+                return true;
+            } else if (id == R.id.action_mirror_diagnostics) {
+                activity.startActivity(new Intent(activity, com.databurner.ui.activities.MirrorDiagnosticsActivity.class));
+                return true;
+            } else if (id == R.id.action_about) {
+                Intent intent = new Intent(activity, com.databurner.ui.activities.AboutActivity.class);
+                intent.putExtra(com.databurner.ui.activities.AboutActivity.EXTRA_PAGE_TYPE, com.databurner.ui.activities.AboutActivity.PAGE_ABOUT);
+                activity.startActivity(intent);
+                return true;
+            }
+            return false;
+        });
+    }
+
     public static void applyWindowInsets(View mainView, int appBarId, int bottomButtonId, int extraPaddingId) {
         if (mainView == null) return;
         ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {

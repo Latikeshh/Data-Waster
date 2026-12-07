@@ -10,10 +10,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.databurner.R;
 import com.databurner.ui.components.BurnButton;
-import com.databurner.ui.components.LiquidButton;
+import com.example.liquidglass.LiquidGlassButton;
 
 /**
- * Showcase Trial Activity demonstrating custom Java buttons (BurnButton & LiquidButton).
+ * Showcase Trial Activity demonstrating custom Java buttons (BurnButton & 100% Pure Java LiquidGlassButton).
  */
 public class TrialActivity extends AppCompatActivity {
 
@@ -27,8 +27,8 @@ public class TrialActivity extends AppCompatActivity {
         BurnButton btnBurnOutlined = findViewById(R.id.btnBurnOutlined);
         BurnButton btnBurnDanger = findViewById(R.id.btnBurnDanger);
 
-        LiquidButton btnLiquidOne = findViewById(R.id.btnLiquidOne);
-        LiquidButton btnLiquidTwo = findViewById(R.id.btnLiquidTwo);
+        LiquidGlassButton btnLiquidOne = findViewById(R.id.btnLiquidOne);
+        LiquidGlassButton btnLiquidTwo = findViewById(R.id.btnLiquidTwo);
 
         BurnButton btnLaunchMain = findViewById(R.id.btnLaunchMain);
 

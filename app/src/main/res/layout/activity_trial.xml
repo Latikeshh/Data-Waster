@@ -103,28 +103,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:letterSpacing="0.08"
-                android:text="2. LIQUID GLASS BUTTONS (LiquidButton)"
+                android:text="2. 100% PURE JAVA LIQUID GLASS BUTTONS"
                 android:textColor="@color/primary_m3"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <!-- Liquid Glass Button 1 -->
-            <com.databurner.ui.components.LiquidButton
+            <!-- Authentic 100% Pure Java LiquidGlassButton 1 -->
+            <com.example.liquidglass.LiquidGlassButton
                 android:id="@+id/btnLiquidOne"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="Liquid Glass Action 1"
-                app:liquidGlassTint="#26ffffff" />
+                android:text="LiquidGlass Pure Java Action 1"
+                app:cornerRadius="999dp"
+                app:displacementScale="70"
+                app:glassTint="#26ffffff" />
 
-            <!-- Liquid Glass Button 2 -->
-            <com.databurner.ui.components.LiquidButton
+            <!-- Authentic 100% Pure Java LiquidGlassButton 2 -->
+            <com.example.liquidglass.LiquidGlassButton
                 android:id="@+id/btnLiquidTwo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                android:text="Cyan Tint Liquid Button"
-                app:liquidGlassTint="#4000F2FE" />
+                android:text="Cyan Tint Pure Java Liquid Glass"
+                app:cornerRadius="999dp"
+                app:displacementScale="70"
+                app:glassTint="#4000F2FE" />
 
             <!-- Launch Main App Button -->
             <com.databurner.ui.components.BurnButton
